@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Showcase - Winter Edition</title>
+    <style>
+        :root {
+            /* Updated to a deeper winter night gradient */
+            --bg-color: 	#00FFFF;
+            --accent-color:	#8A2BE2; /* Icy blue-white */
+            --text-color:#00FFFF;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(to bottom,	#000080,		#1E90FF);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Snowflake Styling */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            user-select: none;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        header {
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right,	#00FFFF,	#00BFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(186, 230, 253, 0.3);
+        }
+
+        .poster-container {
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+            width: 500px;
+            margin: 2rem auto;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .poster-container:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        .poster-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .cta-section {
+            margin: 2rem 0 4rem;
+            z-index: 10;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(224, 242, 254, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ffffff;
+            box-shadow: 0 0 25px rgba(224, 242, 254, 0.6);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DCSA FRESHERS</h1>
+    </header>
+
+    <main class="poster-container">
+        <img src="poster.png" alt="Featured Poster Image">
+    </main>
+
+    <section class="cta-section">
+        <a href="poster.png" download class="btn">Download Poster</a>
+    </section>
+
+    <script>
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '•'; // Simple dot snowflake
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's'; // Between 2-5s
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            document.body.appendChild(snowflake);
+            
+            // Remove snowflake after it falls to keep the DOM clean
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+
+        // Create a new snowflake every 100ms
+        setInterval(createSnowflake, 150);
+    </script>
+
+</body>
+</html>
